@@ -1,0 +1,14 @@
+apiVersion: errormap.scheduler.io/v1alpha1
+kind: ReplayTask
+metadata:
+  name: replay-gop-12345
+spec:
+  targetGranule: "gop_12345"
+  inputArtifact: "gop://streamX/12345"
+  command: ["ffmpeg","-i","s3://raw/streamX/12345.ts","-ssim","reencode_gop","12345"]
+  resourceProfile:
+    cpu_m: 500
+    gpu_pct: 25
+    joules_est: 25
+    latency_ms_p95: 120
+  dvfsHint: "boost"

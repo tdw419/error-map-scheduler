@@ -1,0 +1,13 @@
+apiVersion: errormap.scheduler.io/v1alpha1
+kind: ErrorMap
+metadata:
+  name: sample-video-emap
+spec:
+  artifactId: "gop://streamX/12345"
+  metric: "ssim"
+  granules:
+    - id: "gop_12345"
+      err: 0.18
+      confidence: 0.95
+      timestamp: "2025-09-27T12:00:00Z"
+      deps: ["input_frame_12345"]

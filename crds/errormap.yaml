@@ -1,0 +1,47 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: errormaps.errormap.scheduler.io
+spec:
+  group: errormap.scheduler.io
+  scope: Namespaced
+  names:
+    kind: ErrorMap
+    plural: errormaps
+    singular: errormap
+    shortNames: [emap]
+  versions:
+  - name: v1alpha1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            required: [artifactId, granules]
+            properties:
+              artifactId:
+                type: string
+              metric:
+                type: string
+                description: Domain metric, e.g. ssim|psnr|null_rate|kl|freshness
+              granules:
+                type: array
+                items:
+                  type: object
+                  required: [id, err, confidence]
+                  properties:
+                    id:
+                      type: string
+                    err:
+                      type: number
+                    confidence:
+                      type: number
+                    timestamp:
+                      type: string
+                    deps:
+                      type: array
+                      items:
+                        type: string

@@ -1,0 +1,11 @@
+apiVersion: errormap.scheduler.io/v1alpha1
+kind: LineageSpec
+metadata:
+  name: sample-lineage
+spec:
+  edges:
+    - from: "raw_segment_12345"
+      to:   "gop_12345"
+      transform: "ffmpeg-transcode"
+      granularityMap: "1:1"
+      cost: { joules: 25, ms: 120 }
